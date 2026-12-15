@@ -1,0 +1,111 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Игры{% endblock %}
+
+{% block body %}
+
+<div style="margin: 20px;">
+
+    <h1 style="text-align: center;">Игры</h1>
+
+    {# показываем сообщения после действий #}
+    {% for message in app.flashes('success') %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <p style="text-align: center;">
+        <a href="{{ path('app_video_game_new') }}">
+            <button type="button">Добавить игру</button>
+        </a>
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; text-align: center;">
+
+        <thead>
+            <tr>
+                <th style="border: 1px solid black; padding: 8px;">ID</th>
+                <th style="border: 1px solid black; padding: 8px;">Название</th>
+                <th style="border: 1px solid black; padding: 8px;">Год выпуска</th>
+                <th style="border: 1px solid black; padding: 8px;">Описание</th>
+                <th style="border: 1px solid black; padding: 8px;">Цена</th>
+                <th style="border: 1px solid black; padding: 8px;">Возрастной рейтинг</th>
+                <th style="border: 1px solid black; padding: 8px;">Фото</th>
+                <th style="border: 1px solid black; padding: 8px;">Жанр</th>
+                <th style="border: 1px solid black; padding: 8px;">Разработчик</th>
+                <th style="border: 1px solid black; padding: 8px;">Действие</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for video_game in video_games %}
+                <tr>
+                    <td style="border: 1px solid black; padding: 8px;">
+                        {{ video_game.id }}
+                    </td>
+
+                    <td style="border: 1px solid black; padding: 8px;">
+                        {{ video_game.name }}
+                    </td>
+
+                    <td style="border: 1px solid black; padding: 8px;">
+                        {{ video_game.releaseYear }}
+                    </td>
+
+                    <td style="border: 1px solid black; padding: 8px;">
+                        {{ video_game.description }}
+                    </td>
+
+                    <td style="border: 1px solid black; padding: 8px;">
+                        {{ video_game.price }}
+                    </td>
+
+                    <td style="border: 1px solid black; padding: 8px;">
+                        {{ video_game.ageLimit }}
+                    </td>
+
+                    <td style="border: 1px solid black; padding: 8px;">
+                        {% if video_game.image %}
+                            <img
+                                src="{{ asset('uploads/games/' ~ video_game.image) }}"
+                                alt="Обложка игры"
+                                style="max-width: 80px; max-height: 80px;"
+                            >
+                        {% else %}
+                            Нет фото
+                        {% endif %}
+                    </td>
+
+                    <td style="border: 1px solid black; padding: 8px;">
+                        {{ video_game.genre ? video_game.genre.name : '' }}
+                    </td>
+
+                    <td style="border: 1px solid black; padding: 8px;">
+                        {{ video_game.developer ? video_game.developer.name : '' }}
+                    </td>
+
+                    <td style="border: 1px solid black; padding: 8px;">
+                        <a href="{{ path('app_video_game_edit', {'id': video_game.id}) }}">
+                            <button type="button">Изменить</button>
+                        </a>
+                    </td>
+                </tr>
+
+            {% else %}
+                <tr>
+                    <td colspan="10" style="border: 1px solid black; padding: 10px;">
+                        Игр пока нет
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

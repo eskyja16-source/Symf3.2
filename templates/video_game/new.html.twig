@@ -1,0 +1,86 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Создать новую игру{% endblock %}
+
+{% block body %}
+
+<div style="margin: 20px;">
+
+    <h1 style="text-align: center;">Создать новую игру</h1>
+
+    {{ form_start(form) }}
+
+    {{ form_errors(form) }}
+
+    <p>
+        {{ form_label(form.name, 'Название игры') }}
+        <br>
+        {{ form_widget(form.name) }}
+        {{ form_errors(form.name) }}
+    </p>
+
+    <p>
+        {{ form_label(form.releaseYear, 'Год выпуска') }}
+        <br>
+        {{ form_widget(form.releaseYear) }}
+        {{ form_errors(form.releaseYear) }}
+    </p>
+
+    <p>
+        {{ form_label(form.description, 'Описание игры') }}
+        <br>
+        {{ form_widget(form.description) }}
+        {{ form_errors(form.description) }}
+    </p>
+
+    <p>
+        {{ form_label(form.price, 'Цена') }}
+        <br>
+        {{ form_widget(form.price) }}
+        {{ form_errors(form.price) }}
+    </p>
+
+    <p>
+        {{ form_label(form.ageLimit, 'Возрастной рейтинг') }}
+        <br>
+        {{ form_widget(form.ageLimit) }}
+        {{ form_errors(form.ageLimit) }}
+    </p>
+
+    <p>
+        {{ form_label(form.image, 'Выбрать обложку') }}
+        <br>
+        {{ form_widget(form.image) }}
+        {{ form_errors(form.image) }}
+    </p>
+
+    <p>
+        {{ form_label(form.genre, 'Жанр') }}
+        <br>
+        {{ form_widget(form.genre) }}
+        {{ form_errors(form.genre) }}
+    </p>
+
+    <p>
+        {{ form_label(form.developer, 'Разработчик') }}
+        <br>
+        {{ form_widget(form.developer) }}
+        {{ form_errors(form.developer) }}
+    </p>
+
+    <p style="text-align: center;">
+        <button type="submit">Добавить игру</button>
+    </p>
+
+    {{ form_end(form) }}
+
+    <p style="text-align: center;">
+        <a href="{{ path('app_video_game_index') }}">
+            <button type="button">Назад</button>
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

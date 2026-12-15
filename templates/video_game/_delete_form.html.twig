@@ -1,0 +1,14 @@
+
+<form
+    method="post"
+    action="{{ path('app_video_game_delete', {'id': video_game.id}) }}"
+    onsubmit="return confirm('Вы действительно хотите удалить эту игру?');"
+>
+    <input
+        type="hidden"
+        name="_token"
+        value="{{ csrf_token('delete' ~ video_game.id) }}"
+    >
+
+    <button type="submit">Удалить игру</button>
+</form>

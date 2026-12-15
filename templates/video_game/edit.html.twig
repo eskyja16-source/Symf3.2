@@ -1,0 +1,114 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Изменить игру{% endblock %}
+
+{% block body %}
+
+<div style="margin: 20px;">
+
+    <h1 style="text-align: center;">Изменить игру</h1>
+
+    {{ form_start(form) }}
+
+    {{ form_errors(form) }}
+
+    <p>
+        {{ form_label(form.name, 'Название игры') }}
+        <br>
+        {{ form_widget(form.name) }}
+        {{ form_errors(form.name) }}
+    </p>
+
+    <p>
+        {{ form_label(form.releaseYear, 'Год выпуска') }}
+        <br>
+        {{ form_widget(form.releaseYear) }}
+        {{ form_errors(form.releaseYear) }}
+    </p>
+
+    <p>
+        {{ form_label(form.description, 'Описание игры') }}
+        <br>
+        {{ form_widget(form.description) }}
+        {{ form_errors(form.description) }}
+    </p>
+
+    <p>
+        {{ form_label(form.price, 'Цена') }}
+        <br>
+        {{ form_widget(form.price) }}
+        {{ form_errors(form.price) }}
+    </p>
+
+    <p>
+        {{ form_label(form.ageLimit, 'Возрастной рейтинг') }}
+        <br>
+        {{ form_widget(form.ageLimit) }}
+        {{ form_errors(form.ageLimit) }}
+    </p>
+
+    <p>
+        <label>Текущая обложка:</label>
+        <br>
+
+        {% if video_game.image %}
+            <img
+                src="{{ asset('uploads/games/' ~ video_game.image) }}"
+                alt="Обложка игры"
+                style="max-width: 80px; max-height: 80px;"
+            >
+        {% else %}
+            Нет фото
+        {% endif %}
+    </p>
+
+    <p>
+        {{ form_label(form.image, 'Выбрать обложку') }}
+        <br>
+        {{ form_widget(form.image) }}
+        {{ form_errors(form.image) }}
+    </p>
+
+    <p>
+        {{ form_label(form.genre, 'Жанр') }}
+        <br>
+        {{ form_widget(form.genre) }}
+        {{ form_errors(form.genre) }}
+    </p>
+
+    <p>
+        {{ form_label(form.developer, 'Разработчик') }}
+        <br>
+        {{ form_widget(form.developer) }}
+        {{ form_errors(form.developer) }}
+    </p>
+
+    <p style="text-align: center;">
+        <button type="submit">Обновить</button>
+    </p>
+
+    {{ form_end(form) }}
+
+    <p style="text-align: center;">
+
+        <form method="post"
+              action="{{ path('app_video_game_delete', {'id': video_game.id}) }}"
+              onsubmit="return confirm('Удалить эту игру?');">
+
+            <input type="hidden"
+                   name="_token"
+                   value="{{ csrf_token('delete' ~ video_game.id) }}">
+
+            <button type="submit">Удалить</button>
+        </form>
+
+        <a href="{{ path('app_video_game_index') }}">
+            <button type="button">Назад</button>
+        </a>
+
+    </p>
+
+</div>
+
+{% endblock %}

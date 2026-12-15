@@ -1,0 +1,59 @@
+
+{{ form_start(form) }}
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.name, 'Название игры') }}
+        {{ form_widget(form.name) }}
+        {{ form_errors(form.name) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.releaseYear, 'Год выпуска') }}
+        {{ form_widget(form.releaseYear) }}
+        {{ form_errors(form.releaseYear) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.description, 'Описание игры') }}
+        {{ form_widget(form.description) }}
+        {{ form_errors(form.description) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.price, 'Цена') }}
+        {{ form_widget(form.price) }}
+        {{ form_errors(form.price) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.ageLimit, 'Возрастной рейтинг') }}
+        {{ form_widget(form.ageLimit) }}
+        {{ form_errors(form.ageLimit) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.image, 'Фото обложки') }}
+        {{ form_widget(form.image) }}
+        {{ form_errors(form.image) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.genre, 'Жанр') }}
+        {{ form_widget(form.genre) }}
+        {{ form_errors(form.genre) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.developer, 'Разработчик') }}
+        {{ form_widget(form.developer) }}
+        {{ form_errors(form.developer) }}
+    </div>
+
+    <div style="text-align: center; margin-top: 25px;">
+        <button type="submit"
+                style="padding: 10px 25px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            {{ button_label|default('Создать игру') }}
+        </button>
+    </div>
+
+{{ form_end(form) }}
